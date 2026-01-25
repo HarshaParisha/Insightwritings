@@ -112,3 +112,24 @@ The platform uses a professional academic theme:
 - No emojis in UI
 - Professional academic styling
 - Clean, minimal design following academic publisher conventions
+
+## Responsive Design
+
+The platform is fully responsive and mobile-first optimized:
+- **Mobile (< 640px)**: Single column layouts, touch-optimized buttons, full-width chatbot
+- **Tablet (640px - 1024px)**: 2-column grids, collapsible navigation
+- **Desktop (> 1024px)**: Full multi-column layouts, sidebar navigation for admin
+
+## Scalability Notes
+
+Current architecture supports:
+- In-memory storage for development (switch to PostgreSQL for production)
+- TanStack Query with 30-second cache for optimized data fetching
+- Lazy loading patterns ready for code splitting
+- SEO optimized with meta tags and semantic HTML
+
+For production deployment with 100k+ articles and 1M+ visitors:
+- Switch to PostgreSQL database (use Replit's built-in DB)
+- Enable server-side pagination for article lists
+- Add CDN for static assets
+- Consider Redis for session storage

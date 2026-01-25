@@ -198,7 +198,7 @@ export function Chatbot() {
   return (
     <>
       {isOpen && (
-        <Card className="fixed bottom-24 right-6 w-80 sm:w-96 h-[500px] flex flex-col z-[9998] shadow-2xl border-2" data-testid="chatbot-window">
+        <Card className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-6 w-auto sm:w-96 h-[70vh] sm:h-[500px] max-h-[500px] flex flex-col z-[9998] shadow-2xl border-2" data-testid="chatbot-window">
           <div className="flex items-center justify-between p-4 border-b bg-primary text-primary-foreground rounded-t-lg">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5" />
@@ -280,10 +280,10 @@ export function Chatbot() {
       )}
 
       <button
-        className="fixed bottom-8 right-8 h-14 w-14 rounded-full shadow-2xl z-[9999] hover:scale-110 transition-transform bg-primary text-primary-foreground flex items-center justify-center cursor-pointer border-0"
+        className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 h-12 w-12 sm:h-14 sm:w-14 rounded-full shadow-2xl z-[9999] hover:scale-110 transition-transform bg-primary text-primary-foreground flex items-center justify-center cursor-pointer border-0"
         onClick={toggleChat}
         data-testid="button-open-chat"
-        style={{ position: 'fixed', bottom: '32px', right: '32px' }}
+        style={{ position: 'fixed' }}
       >
         {isOpen ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
       </button>

@@ -169,7 +169,7 @@ export function AdminAssistant() {
   return (
     <>
       {isOpen && (
-        <Card className="fixed bottom-24 right-8 w-80 sm:w-96 h-[520px] flex flex-col z-[9998] shadow-2xl border-2" data-testid="admin-assistant-window">
+        <Card className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-8 w-auto sm:w-96 h-[70vh] sm:h-[520px] max-h-[520px] flex flex-col z-[9998] shadow-2xl border-2" data-testid="admin-assistant-window">
           <div className="flex items-center justify-between p-4 border-b bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-t-lg">
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5" />
@@ -321,10 +321,10 @@ export function AdminAssistant() {
       )}
 
       <button
-        className="fixed bottom-8 right-8 h-14 w-14 rounded-full shadow-2xl z-[9999] hover:scale-110 transition-transform bg-gradient-to-r from-violet-600 to-purple-600 text-white flex items-center justify-center cursor-pointer border-0"
+        className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 h-12 w-12 sm:h-14 sm:w-14 rounded-full shadow-2xl z-[9999] hover:scale-110 transition-transform bg-gradient-to-r from-violet-600 to-purple-600 text-white flex items-center justify-center cursor-pointer border-0"
         onClick={toggleAssistant}
         data-testid="button-open-assistant"
-        style={{ position: 'fixed', bottom: '32px', right: '32px' }}
+        style={{ position: 'fixed' }}
       >
         {isOpen ? <X className="h-6 w-6" /> : <Sparkles className="h-6 w-6" />}
       </button>
