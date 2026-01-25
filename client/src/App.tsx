@@ -1,8 +1,9 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Chatbot } from "@/components/Chatbot";
 
 import Home from "@/pages/Home";
 import About from "@/pages/About";
@@ -55,12 +56,21 @@ function Router() {
   );
 }
 
+function ChatbotWrapper() {
+  const [location] = useLocation();
+  const isAdminPage = location.startsWith("/admin");
+  
+  if (isAdminPage) return null;
+  return <Chatbot />;
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Router />
+        <ChatbotWrapper />
       </TooltipProvider>
     </QueryClientProvider>
   );
