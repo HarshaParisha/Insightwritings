@@ -26,9 +26,8 @@ export function Header() {
             </div>
             <div className="flex flex-col">
               <span className="text-lg font-semibold tracking-tight" data-testid="text-logo">
-                OpenAccess
+                InsightWritings
               </span>
-              <span className="text-xs text-muted-foreground -mt-1">Publishing</span>
             </div>
           </Link>
 

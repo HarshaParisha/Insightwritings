@@ -1,8 +1,8 @@
-# OpenAccess Publishing Platform
+# InsightWritings Platform
 
 ## Overview
 
-OpenAccess Publishing is a free, open-access research publishing platform where anyone can submit manuscripts for review and approved papers are published under journals and categories. The platform is designed to look and behave like real academic publishers (Springer/MDPI style).
+InsightWritings is a free, open-access research publishing platform where anyone can submit manuscripts for review and approved papers are published under journals and categories. The platform is designed to look and behave like real academic publishers (Springer/MDPI style).
 
 ## Current State
 
@@ -23,7 +23,7 @@ OpenAccess Publishing is a free, open-access research publishing platform where 
 - SEO-optimized pages with meta tags
 
 ### Admin Features (at /admin)
-- Login with email/password (demo: admin@openaccess.org / admin123)
+- Login with email/password (demo: admin@insightwritings.org / admin123)
 - Dashboard with stats overview
 - **Manuscript Submissions** - View all submissions with author details, status management (pending/under_review/accepted/rejected)
 - Article management (create, edit, delete, publish/draft)

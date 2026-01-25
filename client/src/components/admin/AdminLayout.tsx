@@ -95,7 +95,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                 <BookOpen className="h-4 w-4" />
               </div>
               <div className="flex flex-col">
-                <span className="font-semibold text-sm">OpenAccess</span>
+                <span className="font-semibold text-sm">InsightWritings</span>
                 <span className="text-xs text-muted-foreground -mt-0.5">Admin Panel</span>
               </div>
             </Link>

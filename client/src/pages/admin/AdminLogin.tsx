@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
             <BookOpen className="h-6 w-6" />
           </div>
           <div className="flex flex-col">
-            <span className="text-xl font-semibold tracking-tight">OpenAccess</span>
+            <span className="text-xl font-semibold tracking-tight">InsightWritings</span>
             <span className="text-xs text-muted-foreground -mt-1">Admin Dashboard</span>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function AdminLoginPage() {
                           <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input 
                             type="email" 
-                            placeholder="admin@openaccess.org" 
+                            placeholder="admin@insightwritings.org" 
                             className="pl-10"
                             {...field} 
                             data-testid="input-email" 
@@ -132,7 +132,7 @@ export default function AdminLoginPage() {
 
             <div className="mt-6 p-4 bg-muted/50 rounded-lg">
               <p className="text-xs text-muted-foreground text-center">
-                Demo credentials: admin@openaccess.org / admin123
+                Demo credentials: admin@insightwritings.org / admin123
               </p>
             </div>
           </CardContent>

@@ -75,7 +75,7 @@ export class MemStorage implements IStorage {
   private seedData() {
     const defaultAdmin: Admin = {
       id: randomUUID(),
-      email: "admin@openaccess.org",
+      email: "admin@insightwritings.org",
       passwordHash: hashPassword("admin123"),
     };
     this.admins.set(defaultAdmin.email, defaultAdmin);

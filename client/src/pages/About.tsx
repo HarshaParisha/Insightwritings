@@ -50,7 +50,7 @@ export default function About() {
               Democratizing Access to Knowledge
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              OpenAccess Publishing is dedicated to making academic research freely available 
+              InsightWritings is dedicated to making academic research freely available 
               to everyone, everywhere. We believe that knowledge should have no barriers.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function About() {
               <h2 className="text-3xl font-bold">Our Mission</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Founded on the principle that research should be accessible to all, 
-                OpenAccess Publishing removes the financial barriers that often prevent 
+                InsightWritings removes the financial barriers that often prevent 
                 researchers and readers from accessing valuable academic work.
               </p>
               <p className="text-muted-foreground leading-relaxed">
@@ -126,7 +126,7 @@ export default function About() {
             </div>
             <div className="prose prose-slate max-w-none">
               <p className="text-muted-foreground leading-relaxed mb-4">
-                All articles published by OpenAccess Publishing are immediately and permanently 
+                All articles published by InsightWritings are immediately and permanently 
                 free for everyone to read, download, copy, and distribute. We use the Creative 
                 Commons Attribution (CC BY 4.0) license, which allows maximum dissemination while 
                 ensuring authors receive proper credit for their work.
@@ -185,7 +185,7 @@ export default function About() {
             </div>
             <div className="space-y-6 text-muted-foreground leading-relaxed">
               <p>
-                OpenAccess Publishing is committed to maintaining the highest standards of 
+                InsightWritings is committed to maintaining the highest standards of 
                 publication ethics. We follow the guidelines established by the Committee on 
                 Publication Ethics (COPE).
               </p>
@@ -225,7 +225,7 @@ export default function About() {
             </div>
             <div className="space-y-6">
               <p className="text-muted-foreground leading-relaxed">
-                Every manuscript submitted to OpenAccess Publishing undergoes careful review 
+                Every manuscript submitted to InsightWritings undergoes careful review 
                 by our editorial team. We prioritize quality, accuracy, and scholarly contribution.
               </p>
               <div className="space-y-4">

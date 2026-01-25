@@ -12,10 +12,7 @@ export function Footer() {
               <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
                 <BookOpen className="h-5 w-5" />
               </div>
-              <div className="flex flex-col">
-                <span className="text-lg font-semibold tracking-tight">OpenAccess</span>
-                <span className="text-xs text-muted-foreground -mt-1">Publishing</span>
-              </div>
+              <span className="text-lg font-semibold tracking-tight">InsightWritings</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Making research accessible to everyone. Free, open-access publishing for the global academic community.
@@ -63,7 +60,7 @@ export function Footer() {
             <div className="flex flex-col gap-3">
               <div className="flex items-start gap-2 text-sm text-muted-foreground">
                 <Mail className="h-4 w-4 mt-0.5 shrink-0" />
-                <span>editorial@openaccess-publishing.org</span>
+                <span>editorial@insightwritings.org</span>
               </div>
               <div className="flex items-start gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
@@ -76,7 +73,7 @@ export function Footer() {
         <Separator className="my-8" />
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} OpenAccess Publishing. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} InsightWritings. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <a
               href="https://creativecommons.org/licenses/by/4.0/"

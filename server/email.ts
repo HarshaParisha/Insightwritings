@@ -84,7 +84,7 @@ export async function sendManuscriptNotification(
         
         <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;">
         <p style="color: #6b7280; font-size: 12px;">
-          This is an automated notification from OpenAccess Publishing Platform.
+          This is an automated notification from InsightWritings.
           Please log in to the admin panel to review this submission.
         </p>
       </div>

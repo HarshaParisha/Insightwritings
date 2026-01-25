@@ -48,7 +48,7 @@ export default function ArticlePage() {
 
   const handleCopyCitation = () => {
     if (!article) return;
-    const citation = `${article.authors} (${article.publishedAt ? new Date(article.publishedAt).getFullYear() : "n.d."}). ${article.title}. ${journal?.name || "OpenAccess Publishing"}.${article.doi ? ` DOI: ${article.doi}` : ""}`;
+    const citation = `${article.authors} (${article.publishedAt ? new Date(article.publishedAt).getFullYear() : "n.d."}). ${article.title}. ${journal?.name || "InsightWritings"}.${article.doi ? ` DOI: ${article.doi}` : ""}`;
     navigator.clipboard.writeText(citation);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -219,7 +219,7 @@ export default function ArticlePage() {
                 <div className="flex items-start justify-between gap-4">
                   <p className="text-sm text-muted-foreground font-mono leading-relaxed">
                     {article.authors} ({article.publishedAt ? new Date(article.publishedAt).getFullYear() : "n.d."}). 
-                    <em>{article.title}</em>. {journal?.name || "OpenAccess Publishing"}.
+                    <em>{article.title}</em>. {journal?.name || "InsightWritings"}.
                     {article.doi && ` DOI: ${article.doi}`}
                   </p>
                   <Button variant="ghost" size="icon" onClick={handleCopyCitation} data-testid="button-copy-citation">
