@@ -20,6 +20,7 @@ import {
   LogOut,
   ExternalLink,
   Loader2,
+  Inbox,
 } from "lucide-react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -28,6 +29,7 @@ import { useEffect } from "react";
 
 const menuItems = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/submissions", label: "Submissions", icon: Inbox },
   { href: "/admin/articles", label: "Articles", icon: FileText },
   { href: "/admin/journals", label: "Journals", icon: BookOpen },
   { href: "/admin/categories", label: "Categories", icon: Layers },

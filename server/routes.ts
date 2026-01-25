@@ -5,6 +5,7 @@ import MemoryStore from "memorystore";
 import { storage } from "./storage";
 import { contactFormSchema, manuscriptSubmissionSchema, adminLoginSchema, insertArticleSchema, insertJournalSchema, insertCategorySchema } from "@shared/schema";
 import { z } from "zod";
+import { sendManuscriptNotification } from "./email";
 
 const MemoryStoreSession = MemoryStore(session);
 
@@ -138,7 +139,11 @@ export async function registerRoutes(
   app.post("/api/submit-manuscript", async (req, res) => {
     try {
       const data = manuscriptSubmissionSchema.parse(req.body);
-      console.log("Manuscript submission:", data);
+      const submission = await storage.createManuscriptSubmission(data);
+      
+      const journal = await storage.getJournal(data.journalId);
+      await sendManuscriptNotification(submission, journal);
+      
       res.json({ success: true, message: "Manuscript submitted successfully" });
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -338,6 +343,39 @@ export async function registerRoutes(
     const success = await storage.deleteCategory(req.params.id);
     if (!success) {
       return res.status(404).json({ error: "Category not found" });
+    }
+    res.json({ success: true });
+  });
+
+  app.get("/api/admin/submissions", requireAdmin, async (req, res) => {
+    const submissions = await storage.getManuscriptSubmissions();
+    res.json(submissions);
+  });
+
+  app.get("/api/admin/submissions/:id", requireAdmin, async (req, res) => {
+    const submission = await storage.getManuscriptSubmission(req.params.id);
+    if (!submission) {
+      return res.status(404).json({ error: "Submission not found" });
+    }
+    res.json(submission);
+  });
+
+  app.patch("/api/admin/submissions/:id/status", requireAdmin, async (req, res) => {
+    const { status } = req.body;
+    if (!status || !["pending", "under_review", "accepted", "rejected"].includes(status)) {
+      return res.status(400).json({ error: "Invalid status" });
+    }
+    const submission = await storage.updateManuscriptSubmissionStatus(req.params.id, status);
+    if (!submission) {
+      return res.status(404).json({ error: "Submission not found" });
+    }
+    res.json(submission);
+  });
+
+  app.delete("/api/admin/submissions/:id", requireAdmin, async (req, res) => {
+    const success = await storage.deleteManuscriptSubmission(req.params.id);
+    if (!success) {
+      return res.status(404).json({ error: "Submission not found" });
     }
     res.json({ success: true });
   });

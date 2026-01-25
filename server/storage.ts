@@ -7,6 +7,8 @@ import {
   type InsertCategory,
   type Admin,
   type InsertAdmin,
+  type ManuscriptSubmission,
+  type StoredManuscriptSubmission,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import * as crypto from "crypto";
@@ -41,7 +43,13 @@ export interface IStorage {
   createAdmin(admin: InsertAdmin): Promise<Admin>;
   validateAdminPassword(email: string, password: string): Promise<Admin | null>;
 
-  getStats(): Promise<{ articles: number; journals: number; categories: number; drafts: number }>;
+  getManuscriptSubmissions(): Promise<StoredManuscriptSubmission[]>;
+  getManuscriptSubmission(id: string): Promise<StoredManuscriptSubmission | undefined>;
+  createManuscriptSubmission(submission: ManuscriptSubmission): Promise<StoredManuscriptSubmission>;
+  updateManuscriptSubmissionStatus(id: string, status: string): Promise<StoredManuscriptSubmission | undefined>;
+  deleteManuscriptSubmission(id: string): Promise<boolean>;
+
+  getStats(): Promise<{ articles: number; journals: number; categories: number; drafts: number; submissions: number }>;
 }
 
 function hashPassword(password: string): string {
@@ -53,12 +61,14 @@ export class MemStorage implements IStorage {
   private journals: Map<string, Journal>;
   private categories: Map<string, Category>;
   private admins: Map<string, Admin>;
+  private manuscriptSubmissions: Map<string, StoredManuscriptSubmission>;
 
   constructor() {
     this.articles = new Map();
     this.journals = new Map();
     this.categories = new Map();
     this.admins = new Map();
+    this.manuscriptSubmissions = new Map();
     this.seedData();
   }
 
@@ -305,14 +315,55 @@ export class MemStorage implements IStorage {
     return null;
   }
 
-  async getStats(): Promise<{ articles: number; journals: number; categories: number; drafts: number }> {
+  async getStats(): Promise<{ articles: number; journals: number; categories: number; drafts: number; submissions: number }> {
     const articles = Array.from(this.articles.values());
     return {
       articles: articles.filter((a) => a.status === "published").length,
       journals: this.journals.size,
       categories: this.categories.size,
       drafts: articles.filter((a) => a.status === "draft").length,
+      submissions: this.manuscriptSubmissions.size,
     };
+  }
+
+  async getManuscriptSubmissions(): Promise<StoredManuscriptSubmission[]> {
+    return Array.from(this.manuscriptSubmissions.values()).sort((a, b) => 
+      new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime()
+    );
+  }
+
+  async getManuscriptSubmission(id: string): Promise<StoredManuscriptSubmission | undefined> {
+    return this.manuscriptSubmissions.get(id);
+  }
+
+  async createManuscriptSubmission(submission: ManuscriptSubmission): Promise<StoredManuscriptSubmission> {
+    const id = randomUUID();
+    const stored: StoredManuscriptSubmission = {
+      id,
+      authorName: submission.authorName,
+      email: submission.email,
+      journalId: submission.journalId,
+      title: submission.title,
+      abstract: submission.abstract,
+      pdfUrl: submission.pdfUrl || null,
+      googleDriveLink: submission.googleDriveLink || null,
+      status: "pending",
+      submittedAt: new Date(),
+    };
+    this.manuscriptSubmissions.set(id, stored);
+    return stored;
+  }
+
+  async updateManuscriptSubmissionStatus(id: string, status: string): Promise<StoredManuscriptSubmission | undefined> {
+    const submission = this.manuscriptSubmissions.get(id);
+    if (!submission) return undefined;
+    const updated = { ...submission, status };
+    this.manuscriptSubmissions.set(id, updated);
+    return updated;
+  }
+
+  async deleteManuscriptSubmission(id: string): Promise<boolean> {
+    return this.manuscriptSubmissions.delete(id);
   }
 }
 

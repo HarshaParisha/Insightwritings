@@ -76,6 +76,19 @@ export const contactFormSchema = z.object({
 
 export type ContactForm = z.infer<typeof contactFormSchema>;
 
+export const manuscriptSubmissions = pgTable("manuscript_submissions", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  authorName: text("author_name").notNull(),
+  email: text("email").notNull(),
+  journalId: varchar("journal_id", { length: 36 }).notNull(),
+  title: text("title").notNull(),
+  abstract: text("abstract").notNull(),
+  pdfUrl: text("pdf_url"),
+  googleDriveLink: text("google_drive_link"),
+  status: text("status").notNull().default("pending"),
+  submittedAt: timestamp("submitted_at").notNull(),
+});
+
 export const manuscriptSubmissionSchema = z.object({
   authorName: z.string().min(2, "Author name is required"),
   email: z.string().email("Invalid email address"),
@@ -87,6 +100,7 @@ export const manuscriptSubmissionSchema = z.object({
 });
 
 export type ManuscriptSubmission = z.infer<typeof manuscriptSubmissionSchema>;
+export type StoredManuscriptSubmission = typeof manuscriptSubmissions.$inferSelect;
 
 export const adminLoginSchema = z.object({
   email: z.string().email("Invalid email address"),

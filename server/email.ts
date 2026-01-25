@@ -1,0 +1,115 @@
+import type { StoredManuscriptSubmission, Journal } from "@shared/schema";
+
+const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
+const NOTIFICATION_EMAIL = "harshaparisha@gmail.com";
+
+interface BrevoEmailPayload {
+  sender: { name: string; email: string };
+  to: { email: string; name: string }[];
+  subject: string;
+  htmlContent: string;
+}
+
+export async function sendManuscriptNotification(
+  submission: StoredManuscriptSubmission,
+  journal: Journal | undefined
+): Promise<boolean> {
+  const apiKey = process.env.BREVO_API_KEY;
+  
+  if (!apiKey) {
+    console.warn("BREVO_API_KEY not configured - skipping email notification");
+    return false;
+  }
+
+  const journalName = journal?.name || "Unknown Journal";
+  
+  const emailPayload: BrevoEmailPayload = {
+    sender: {
+      name: "OpenAccess Publishing",
+      email: "noreply@openaccess.org",
+    },
+    to: [
+      {
+        email: NOTIFICATION_EMAIL,
+        name: "Editorial Team",
+      },
+    ],
+    subject: `New Manuscript Submission: ${submission.title}`,
+    htmlContent: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <h2 style="color: #1e40af;">New Manuscript Submission</h2>
+        <p>A new manuscript has been submitted for review.</p>
+        
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+          <tr style="background-color: #f3f4f6;">
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Title</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;">${submission.title}</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Author</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;">${submission.authorName}</td>
+          </tr>
+          <tr style="background-color: #f3f4f6;">
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Email</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;"><a href="mailto:${submission.email}">${submission.email}</a></td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Journal</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;">${journalName}</td>
+          </tr>
+          <tr style="background-color: #f3f4f6;">
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Submitted</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;">${new Date(submission.submittedAt).toLocaleString()}</td>
+          </tr>
+          ${submission.pdfUrl ? `
+          <tr>
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">PDF URL</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;"><a href="${submission.pdfUrl}">${submission.pdfUrl}</a></td>
+          </tr>
+          ` : ""}
+          ${submission.googleDriveLink ? `
+          <tr style="background-color: #f3f4f6;">
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Google Drive</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;"><a href="${submission.googleDriveLink}">${submission.googleDriveLink}</a></td>
+          </tr>
+          ` : ""}
+        </table>
+        
+        <h3 style="color: #374151;">Abstract</h3>
+        <p style="background-color: #f9fafb; padding: 16px; border-radius: 8px; line-height: 1.6;">
+          ${submission.abstract}
+        </p>
+        
+        <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;">
+        <p style="color: #6b7280; font-size: 12px;">
+          This is an automated notification from OpenAccess Publishing Platform.
+          Please log in to the admin panel to review this submission.
+        </p>
+      </div>
+    `,
+  };
+
+  try {
+    const response = await fetch(BREVO_API_URL, {
+      method: "POST",
+      headers: {
+        "accept": "application/json",
+        "api-key": apiKey,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(emailPayload),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Brevo API error:", errorText);
+      return false;
+    }
+
+    console.log("Email notification sent successfully");
+    return true;
+  } catch (error) {
+    console.error("Failed to send email notification:", error);
+    return false;
+  }
+}

@@ -21,6 +21,7 @@ import AdminJournals from "@/pages/admin/AdminJournals";
 import AdminJournalForm from "@/pages/admin/AdminJournalForm";
 import AdminCategories from "@/pages/admin/AdminCategories";
 import AdminCategoryForm from "@/pages/admin/AdminCategoryForm";
+import AdminSubmissions from "@/pages/admin/AdminSubmissions";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -38,6 +39,7 @@ function Router() {
       
       <Route path="/admin" component={AdminLogin} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/submissions" component={AdminSubmissions} />
       <Route path="/admin/articles" component={AdminArticles} />
       <Route path="/admin/articles/new" component={AdminArticleForm} />
       <Route path="/admin/articles/:id" component={AdminArticleForm} />
