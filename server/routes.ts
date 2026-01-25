@@ -142,9 +142,9 @@ export async function registerRoutes(
       const submission = await storage.createManuscriptSubmission(data);
       
       const journal = await storage.getJournal(data.journalId);
-      await sendManuscriptNotification(submission, journal);
+      const emailSent = await sendManuscriptNotification(submission, journal);
       
-      res.json({ success: true, message: "Manuscript submitted successfully" });
+      res.json({ success: true, message: "Manuscript submitted successfully", emailSent });
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ error: error.errors });

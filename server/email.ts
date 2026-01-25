@@ -2,6 +2,8 @@ import type { StoredManuscriptSubmission, Journal } from "@shared/schema";
 
 const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
 const NOTIFICATION_EMAIL = "harshaparisha@gmail.com";
+const SENDER_EMAIL = "onestop.ai007@gmail.com";
+const SENDER_NAME = "Harsha";
 
 interface BrevoEmailPayload {
   sender: { name: string; email: string };
@@ -25,8 +27,8 @@ export async function sendManuscriptNotification(
   
   const emailPayload: BrevoEmailPayload = {
     sender: {
-      name: "OpenAccess Publishing",
-      email: "noreply@openaccess.org",
+      name: SENDER_NAME,
+      email: SENDER_EMAIL,
     },
     to: [
       {

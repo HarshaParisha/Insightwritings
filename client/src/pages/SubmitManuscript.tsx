@@ -58,12 +58,16 @@ export default function SubmitManuscript() {
 
   const mutation = useMutation({
     mutationFn: async (data: ManuscriptSubmission) => {
-      return apiRequest("POST", "/api/submit-manuscript", data);
+      const res = await apiRequest("POST", "/api/submit-manuscript", data);
+      return res.json();
     },
-    onSuccess: () => {
+    onSuccess: (data: { success: boolean; emailSent: boolean }) => {
       toast({
         title: "Manuscript Submitted",
-        description: "Thank you for your submission. Our editorial team will review it and contact you within 5-7 business days.",
+        description: data.emailSent 
+          ? "Thank you for your submission. Our editorial team will review it and contact you within 5-7 business days."
+          : "Your manuscript was received. Note: Email notification could not be sent, but your submission is recorded.",
+        duration: 10000,
       });
       form.reset();
     },
@@ -158,6 +162,17 @@ export default function SubmitManuscript() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
+                  {mutation.isSuccess && (
+                    <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg" data-testid="success-message">
+                      <div className="flex items-center gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" />
+                        <div>
+                          <p className="font-medium text-green-800 dark:text-green-200">Manuscript Submitted Successfully</p>
+                          <p className="text-sm text-green-600 dark:text-green-400">Our editorial team will review it and contact you within 5-7 business days.</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                       <div className="grid sm:grid-cols-2 gap-4">

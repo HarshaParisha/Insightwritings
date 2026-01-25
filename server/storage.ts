@@ -197,7 +197,18 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const newArticle: Article = {
       id,
-      ...article,
+      title: article.title,
+      authors: article.authors,
+      abstract: article.abstract,
+      keywords: article.keywords ?? null,
+      journalId: article.journalId,
+      categoryId: article.categoryId ?? null,
+      pdfUrl: article.pdfUrl ?? null,
+      status: article.status ?? "draft",
+      doi: article.doi ?? null,
+      volume: article.volume ?? null,
+      issue: article.issue ?? null,
+      pages: article.pages ?? null,
       publishedAt: article.status === "published" ? new Date() : null,
     };
     this.articles.set(id, newArticle);
@@ -239,7 +250,14 @@ export class MemStorage implements IStorage {
 
   async createJournal(journal: InsertJournal): Promise<Journal> {
     const id = randomUUID();
-    const newJournal: Journal = { id, ...journal };
+    const newJournal: Journal = {
+      id,
+      name: journal.name,
+      slug: journal.slug,
+      description: journal.description ?? null,
+      coverImage: journal.coverImage ?? null,
+      categoryId: journal.categoryId ?? null,
+    };
     this.journals.set(id, newJournal);
     return newJournal;
   }
@@ -271,7 +289,12 @@ export class MemStorage implements IStorage {
 
   async createCategory(category: InsertCategory): Promise<Category> {
     const id = randomUUID();
-    const newCategory: Category = { id, ...category };
+    const newCategory: Category = {
+      id,
+      name: category.name,
+      slug: category.slug,
+      description: category.description ?? null,
+    };
     this.categories.set(id, newCategory);
     return newCategory;
   }
