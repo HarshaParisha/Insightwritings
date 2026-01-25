@@ -163,12 +163,16 @@ export default function SubmitManuscript() {
                 </CardHeader>
                 <CardContent>
                   {mutation.isSuccess && (
-                    <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg" data-testid="success-message">
+                    <div className={`mb-6 p-4 rounded-lg ${mutation.data?.emailSent !== false ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800' : 'bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800'}`} data-testid="success-message">
                       <div className="flex items-center gap-3">
-                        <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" />
+                        <CheckCircle className={`h-5 w-5 ${mutation.data?.emailSent !== false ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400'}`} />
                         <div>
-                          <p className="font-medium text-green-800 dark:text-green-200">Manuscript Submitted Successfully</p>
-                          <p className="text-sm text-green-600 dark:text-green-400">Our editorial team will review it and contact you within 5-7 business days.</p>
+                          <p className={`font-medium ${mutation.data?.emailSent !== false ? 'text-green-800 dark:text-green-200' : 'text-yellow-800 dark:text-yellow-200'}`}>Manuscript Submitted Successfully</p>
+                          <p className={`text-sm ${mutation.data?.emailSent !== false ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400'}`}>
+                            {mutation.data?.emailSent !== false 
+                              ? "Our editorial team will review it and contact you within 5-7 business days."
+                              : "Your submission was received. Note: Email notification could not be sent, but your submission is recorded."}
+                          </p>
                         </div>
                       </div>
                     </div>

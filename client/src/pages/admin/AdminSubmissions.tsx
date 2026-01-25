@@ -162,10 +162,10 @@ export default function AdminSubmissions() {
                             </SelectValue>
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="pending">Pending</SelectItem>
-                            <SelectItem value="under_review">Under Review</SelectItem>
-                            <SelectItem value="accepted">Accepted</SelectItem>
-                            <SelectItem value="rejected">Rejected</SelectItem>
+                            <SelectItem value="pending" data-testid={`option-pending-${submission.id}`}>Pending</SelectItem>
+                            <SelectItem value="under_review" data-testid={`option-under-review-${submission.id}`}>Under Review</SelectItem>
+                            <SelectItem value="accepted" data-testid={`option-accepted-${submission.id}`}>Accepted</SelectItem>
+                            <SelectItem value="rejected" data-testid={`option-rejected-${submission.id}`}>Rejected</SelectItem>
                           </SelectContent>
                         </Select>
                       </TableCell>
@@ -189,7 +189,7 @@ export default function AdminSubmissions() {
                                   </div>
                                   <div>
                                     <p className="text-sm font-medium text-muted-foreground">Email</p>
-                                    <a href={`mailto:${submission.email}`} className="text-primary hover:underline">
+                                    <a href={`mailto:${submission.email}`} className="text-primary hover:underline" data-testid={`dialog-email-${submission.id}`}>
                                       {submission.email}
                                     </a>
                                   </div>
@@ -206,7 +206,7 @@ export default function AdminSubmissions() {
                                 {(submission.pdfUrl || submission.googleDriveLink) && (
                                   <div className="flex gap-2">
                                     {submission.pdfUrl && (
-                                      <Button variant="outline" size="sm" asChild>
+                                      <Button variant="outline" size="sm" asChild data-testid={`link-pdf-${submission.id}`}>
                                         <a href={submission.pdfUrl} target="_blank" rel="noopener noreferrer">
                                           <ExternalLink className="h-4 w-4 mr-2" />
                                           PDF URL
@@ -214,7 +214,7 @@ export default function AdminSubmissions() {
                                       </Button>
                                     )}
                                     {submission.googleDriveLink && (
-                                      <Button variant="outline" size="sm" asChild>
+                                      <Button variant="outline" size="sm" asChild data-testid={`link-drive-${submission.id}`}>
                                         <a href={submission.googleDriveLink} target="_blank" rel="noopener noreferrer">
                                           <ExternalLink className="h-4 w-4 mr-2" />
                                           Google Drive

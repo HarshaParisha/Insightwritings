@@ -8,8 +8,9 @@ OpenAccess Publishing is a free, open-access research publishing platform where 
 
 **MVP Complete** - The platform includes:
 - Public pages: Home, About, Journals, Journal Detail, Categories, Category Detail, Article, Contact, Submit Manuscript
-- Admin dashboard with full CRUD for articles, journals, and categories
+- Admin dashboard with full CRUD for articles, journals, categories, and manuscript submissions
 - Session-based admin authentication
+- Email notifications via Brevo when manuscripts are submitted
 - Seed data with sample journals, categories, and articles
 
 ## Key Features
@@ -24,9 +25,15 @@ OpenAccess Publishing is a free, open-access research publishing platform where 
 ### Admin Features (at /admin)
 - Login with email/password (demo: admin@openaccess.org / admin123)
 - Dashboard with stats overview
+- **Manuscript Submissions** - View all submissions with author details, status management (pending/under_review/accepted/rejected)
 - Article management (create, edit, delete, publish/draft)
 - Journal management with category assignment
 - Category management
+
+### Email Notifications
+- Uses Brevo API for transactional emails
+- Sends notification to harshaparisha@gmail.com when manuscripts are submitted
+- Sender: Harsha (onestop.ai007@gmail.com)
 
 ## Tech Stack
 
@@ -64,6 +71,7 @@ shared/
 server/
   routes.ts            # API endpoints
   storage.ts           # In-memory storage with seed data
+  email.ts             # Brevo email notifications
 ```
 
 ## API Endpoints
@@ -86,6 +94,9 @@ server/
 - `POST /api/admin/logout` - Admin logout
 - `GET /api/admin/stats` - Admin dashboard stats
 - CRUD for `/api/admin/articles`, `/api/admin/journals`, `/api/admin/categories`
+- `GET /api/admin/submissions` - All manuscript submissions
+- `PATCH /api/admin/submissions/:id/status` - Update submission status
+- `DELETE /api/admin/submissions/:id` - Delete submission
 
 ## Design System
 
