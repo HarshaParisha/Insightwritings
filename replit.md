@@ -1,0 +1,102 @@
+# OpenAccess Publishing Platform
+
+## Overview
+
+OpenAccess Publishing is a free, open-access research publishing platform where anyone can submit manuscripts for review and approved papers are published under journals and categories. The platform is designed to look and behave like real academic publishers (Springer/MDPI style).
+
+## Current State
+
+**MVP Complete** - The platform includes:
+- Public pages: Home, About, Journals, Journal Detail, Categories, Category Detail, Article, Contact, Submit Manuscript
+- Admin dashboard with full CRUD for articles, journals, and categories
+- Session-based admin authentication
+- Seed data with sample journals, categories, and articles
+
+## Key Features
+
+### Public Features
+- Browse journals and categories
+- Read published articles with DOI citations
+- Submit manuscripts without login required
+- Contact form for inquiries
+- SEO-optimized pages with meta tags
+
+### Admin Features (at /admin)
+- Login with email/password (demo: admin@openaccess.org / admin123)
+- Dashboard with stats overview
+- Article management (create, edit, delete, publish/draft)
+- Journal management with category assignment
+- Category management
+
+## Tech Stack
+
+- **Frontend**: React + TypeScript + Vite + Tailwind CSS + Shadcn/UI
+- **Backend**: Express.js + TypeScript
+- **Routing**: Wouter (client-side)
+- **State Management**: TanStack Query
+- **Storage**: In-memory (MemStorage class)
+- **Session**: express-session with memorystore
+
+## Project Structure
+
+```
+client/
+  src/
+    components/
+      layout/          # Header, Footer, PublicLayout
+      admin/           # AdminLayout
+      ui/              # Shadcn components
+    pages/
+      Home.tsx         # Landing page
+      About.tsx        # About/policies
+      Journals.tsx     # Journal listing
+      JournalDetail.tsx
+      Categories.tsx
+      CategoryDetail.tsx
+      Article.tsx      # Article detail page
+      Contact.tsx      # Contact form
+      SubmitManuscript.tsx
+      admin/           # Admin dashboard pages
+    lib/
+      queryClient.ts   # TanStack Query setup
+shared/
+  schema.ts            # Drizzle schemas + Zod validation
+server/
+  routes.ts            # API endpoints
+  storage.ts           # In-memory storage with seed data
+```
+
+## API Endpoints
+
+### Public
+- `GET /api/stats` - Platform statistics
+- `GET /api/articles` - All published articles
+- `GET /api/articles/recent` - Recent articles
+- `GET /api/articles/:id` - Single article
+- `GET /api/journals` - All journals
+- `GET /api/journals/:slug` - Journal by slug
+- `GET /api/journals/:slug/articles` - Articles in journal
+- `GET /api/categories` - All categories
+- `GET /api/categories/:slug` - Category by slug
+- `POST /api/contact` - Contact form submission
+- `POST /api/submit-manuscript` - Manuscript submission
+
+### Admin (requires auth)
+- `POST /api/admin/login` - Admin login
+- `POST /api/admin/logout` - Admin logout
+- `GET /api/admin/stats` - Admin dashboard stats
+- CRUD for `/api/admin/articles`, `/api/admin/journals`, `/api/admin/categories`
+
+## Design System
+
+The platform uses a professional academic theme:
+- Primary: Blue (#3b82f6)
+- Clean, readable typography with Source Serif for headings
+- Card-based layouts with subtle shadows
+- Responsive design for all screen sizes
+
+## User Preferences
+
+- No emojis in UI
+- Professional academic styling
+- Clean, minimal design following academic publisher conventions
