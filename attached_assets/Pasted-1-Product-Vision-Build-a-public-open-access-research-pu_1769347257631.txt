@@ -1,0 +1,320 @@
+1. Product Vision
+
+Build a public open-access research publishing platform where:
+
+Anyone can submit a manuscript without login.
+
+Admin team reviews submissions manually.
+
+Approved papers are published under journals & categories.
+
+Website is SEO-optimized, fast, professional.
+
+Admins can manage everything from a dashboard without developer help.
+
+The platform must look and behave like a real academic publisher (Springer / MDPI / OPast style).
+
+2. Core Objectives (Business Goals)
+
+Make research publishing accessible for everyone.
+
+Remove all payment barriers.
+
+Keep workflow human-reviewed (no automation for acceptance).
+
+Allow admins to operate the system without technical skills.
+
+Scale to 10,000+ papers without redesign.
+
+3. User Roles
+Public User (No Account)
+
+Browse journals
+
+Read articles
+
+Submit manuscript
+
+Admin (Private)
+
+Login to dashboard
+
+Publish articles
+
+Manage journals & categories
+
+Upload PDFs
+
+Edit / delete content
+
+View analytics
+
+4. Pages & Features (Functional PRD)
+4.1 HOME PAGE
+Purpose:
+
+Landing page for credibility + submission.
+
+Components:
+
+Hero section with mission
+
+"Submit Manuscript" CTA
+
+Featured journals
+
+Latest published articles
+
+Stats:
+
+Total papers
+
+Journals count
+
+Footer with policies
+
+Functional Requirements:
+
+SEO meta tags
+
+Fast loading
+
+Mobile responsive
+
+4.2 ABOUT US PAGE
+Purpose:
+
+Establish trust.
+
+Components:
+
+Organization description
+
+Editorial board
+
+Mission & ethics
+
+Open-access policy
+
+Admin editable content.
+
+4.3 JOURNALS PAGE
+Purpose:
+
+Display all journals.
+
+Components:
+
+Grid of journals
+
+Search filter
+
+Category filter
+
+Each journal links to:
+/journals/{slug}
+
+4.4 JOURNAL PAGE
+Purpose:
+
+List articles in one journal.
+
+Components:
+
+Journal info
+
+Articles list:
+
+Title
+
+Authors
+
+Abstract preview
+
+Publish date
+
+Features:
+
+Pagination
+
+Sort by date
+
+Search inside journal
+
+4.5 CATEGORIES PAGE
+Purpose:
+
+Topic-based navigation.
+
+Examples:
+
+Medicine
+
+Engineering
+
+Computer Science
+
+Law
+
+Education
+
+Each category:
+Shows related journals & papers.
+
+4.6 ARTICLE PAGE
+Purpose:
+
+Actual research reading page.
+
+Components:
+
+Title
+
+Authors
+
+Abstract
+
+Keywords
+
+Download PDF
+
+Citation
+
+Share buttons
+
+SEO:
+
+Schema markup
+
+OG tags
+
+4.7 CONTACT US PAGE
+Purpose:
+
+Communication.
+
+Features:
+
+Name
+
+Email
+
+Message
+
+Sends email to admin
+
+No database required.
+
+4.8 SUBMIT MANUSCRIPT PAGE
+Purpose:
+
+Main entry point for new research.
+
+Fields:
+
+Author name
+
+Email
+
+Journal category
+
+Title
+
+Abstract
+
+Upload PDF OR Google Drive link
+
+Behavior:
+
+Sends email via SMTP
+
+Attachment included
+
+Admin receives instantly
+
+Security:
+
+reCAPTCHA
+
+File type validation
+
+Max size limit
+
+5. ADMIN DASHBOARD (CORE SYSTEM)
+
+Private URL:
+/admin
+
+5.1 Admin Features
+Authentication:
+
+Email + password
+
+Article Management:
+
+Create article
+
+Edit article
+
+Delete article
+
+Draft / publish toggle
+
+Journal Management:
+
+Add journal
+
+Edit description
+
+Upload cover
+
+Category Management:
+
+Add category
+
+Assign journals
+
+File Upload:
+
+Upload PDF to:
+
+Firebase / Cloudinary / S3
+
+Only store URL in DB.
+
+6. Data Models (Schema)
+Article
+{
+  "id": "",
+  "title": "",
+  "authors": "",
+  "abstract": "",
+  "keywords": "",
+  "journal_id": "",
+  "category_id": "",
+  "pdf_url": "",
+  "published_at": "",
+  "status": "draft | published"
+}
+
+Journal
+{
+  "id": "",
+  "name": "",
+  "slug": "",
+  "description": "",
+  "cover_image": ""
+}
+
+Category
+{
+  "id": "",
+  "name": "",
+  "slug": ""
+}
+
+Admin
+{
+  "email": "",
+  "password_hash": ""
+}
