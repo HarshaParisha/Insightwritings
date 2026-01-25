@@ -40,9 +40,9 @@ InsightWritings is a free, open-access research publishing platform where anyone
 
 - **Frontend**: React + TypeScript + Vite + Tailwind CSS + Shadcn/UI
 - **Backend**: Express.js + TypeScript
+- **Database**: PostgreSQL (Replit's built-in Neon-backed database) with Drizzle ORM
 - **Routing**: Wouter (client-side)
 - **State Management**: TanStack Query
-- **Storage**: In-memory (MemStorage class)
 - **Session**: express-session with memorystore
 
 ## Project Structure
@@ -70,8 +70,9 @@ client/
 shared/
   schema.ts            # Drizzle schemas + Zod validation
 server/
+  db.ts                # Database connection (PostgreSQL via Drizzle)
   routes.ts            # API endpoints
-  storage.ts           # In-memory storage with seed data
+  storage.ts           # DatabaseStorage class with CRUD operations
   email.ts             # Brevo email notifications
 ```
 
@@ -123,13 +124,13 @@ The platform is fully responsive and mobile-first optimized:
 ## Scalability Notes
 
 Current architecture supports:
-- In-memory storage for development (switch to PostgreSQL for production)
+- PostgreSQL database (Replit's built-in Neon-backed) for persistent storage
 - TanStack Query with 30-second cache for optimized data fetching
 - Lazy loading patterns ready for code splitting
 - SEO optimized with meta tags and semantic HTML
 
 For production deployment with 100k+ articles and 1M+ visitors:
-- Switch to PostgreSQL database (use Replit's built-in DB)
 - Enable server-side pagination for article lists
 - Add CDN for static assets
 - Consider Redis for session storage
+- User should maintain regular external backups for safety
