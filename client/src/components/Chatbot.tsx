@@ -279,13 +279,14 @@ export function Chatbot() {
         </Card>
       )}
 
-      <Button
-        className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-2xl z-[9999] hover:scale-105 transition-transform"
+      <button
+        className="fixed bottom-8 right-8 h-14 w-14 rounded-full shadow-2xl z-[9999] hover:scale-110 transition-transform bg-primary text-primary-foreground flex items-center justify-center cursor-pointer border-0"
         onClick={toggleChat}
         data-testid="button-open-chat"
+        style={{ position: 'fixed', bottom: '32px', right: '32px' }}
       >
         {isOpen ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
-      </Button>
+      </button>
     </>
   );
 }
