@@ -133,4 +133,12 @@ For production deployment with 100k+ articles and 1M+ visitors:
 - Enable server-side pagination for article lists
 - Add CDN for static assets
 - Consider Redis for session storage
-- User should maintain regular external backups for safety
+
+## Backup System
+
+Automated monthly backups to Google Drive via GitHub Actions:
+- **Schedule**: 1st of every month at 2:00 AM UTC
+- **Location**: Google Drive folder (configured via service account)
+- **Retention**: Last 6 months of backups kept automatically
+- **Setup Guide**: See `docs/BACKUP_SETUP.md` for configuration instructions
+- **Manual Trigger**: Can be run anytime from GitHub Actions tab

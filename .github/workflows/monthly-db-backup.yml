@@ -1,0 +1,111 @@
+name: Monthly PostgreSQL Backup to Google Drive
+
+on:
+  schedule:
+    - cron: '0 2 1 * *'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies for cleanup
+        run: npm install googleapis
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Create backup
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          TIMESTAMP=$(date +%Y-%m-%d_%H%M%S)
+          BACKUP_FILE="insightwritings_backup_${TIMESTAMP}.sql"
+          
+          echo "Creating database backup..."
+          pg_dump "$DATABASE_URL" --no-owner --no-acl > "$BACKUP_FILE"
+          
+          echo "Compressing backup..."
+          gzip "$BACKUP_FILE"
+          
+          echo "BACKUP_FILE=${BACKUP_FILE}.gz" >> $GITHUB_ENV
+          echo "TIMESTAMP=${TIMESTAMP}" >> $GITHUB_ENV
+          
+          ls -lh "${BACKUP_FILE}.gz"
+
+      - name: Upload to Google Drive
+        uses: adityak74/google-drive-upload-git-action@main
+        with:
+          credentials: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS }}
+          filename: ${{ env.BACKUP_FILE }}
+          folderId: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          name: ${{ env.BACKUP_FILE }}
+          overwrite: "false"
+
+      - name: Cleanup old backups (keep last 6)
+        env:
+          GOOGLE_DRIVE_CREDENTIALS: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: |
+          node << 'EOF'
+          const { google } = require('googleapis');
+          
+          async function cleanupOldBackups() {
+            const credentials = JSON.parse(process.env.GOOGLE_DRIVE_CREDENTIALS);
+            const folderId = process.env.GOOGLE_DRIVE_FOLDER_ID;
+            
+            const auth = new google.auth.GoogleAuth({
+              credentials,
+              scopes: ['https://www.googleapis.com/auth/drive']
+            });
+            
+            const drive = google.drive({ version: 'v3', auth });
+            
+            console.log('Fetching backup files from Google Drive...');
+            
+            const response = await drive.files.list({
+              q: `'${folderId}' in parents and name contains 'insightwritings_backup_' and trashed = false`,
+              orderBy: 'createdTime desc',
+              fields: 'files(id, name, createdTime)'
+            });
+            
+            const files = response.data.files || [];
+            console.log(`Found ${files.length} backup files`);
+            
+            if (files.length > 6) {
+              const filesToDelete = files.slice(6);
+              console.log(`Deleting ${filesToDelete.length} old backups...`);
+              
+              for (const file of filesToDelete) {
+                console.log(`Deleting: ${file.name} (created: ${file.createdTime})`);
+                await drive.files.delete({ fileId: file.id });
+              }
+              
+              console.log('Cleanup complete!');
+            } else {
+              console.log('No old backups to delete (keeping last 6)');
+            }
+          }
+          
+          cleanupOldBackups().catch(err => {
+            console.error('Cleanup failed:', err.message);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Backup completed
+        run: |
+          echo "Backup completed successfully!"
+          echo "File: ${{ env.BACKUP_FILE }}"
+          echo "Timestamp: ${{ env.TIMESTAMP }}"
