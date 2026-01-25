@@ -21,6 +21,7 @@ InsightWritings is a free, open-access research publishing platform where anyone
 - Submit manuscripts without login required
 - Contact form for inquiries
 - SEO-optimized pages with meta tags
+- **Chatbot Assistant** - Floating help bot in bottom-right corner with pre-defined Q&A about the platform
 
 ### Admin Features (at /admin)
 - Login with email/password (demo: admin@insightwritings.org / admin123)

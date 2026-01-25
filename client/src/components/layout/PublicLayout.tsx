@@ -1,5 +1,6 @@
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { Chatbot } from "@/components/Chatbot";
 
 interface PublicLayoutProps {
   children: React.ReactNode;
@@ -11,6 +12,7 @@ export function PublicLayout({ children }: PublicLayoutProps) {
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
+      <Chatbot />
     </div>
   );
 }
