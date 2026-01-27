@@ -45,9 +45,10 @@ export function AdminAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
 
-  const { data: stats, refetch } = useQuery<AdminStats>({
+  const { data: stats, refetch, dataUpdatedAt } = useQuery<AdminStats>({
     queryKey: ["/api/admin/stats"],
-    refetchInterval: 30000,
+    refetchInterval: 86400000, // 24 hours (1 day)
+    staleTime: 86400000, // Consider data fresh for 24 hours
   });
 
   useEffect(() => {
@@ -76,6 +77,20 @@ export function AdminAssistant() {
       month: "long",
       day: "numeric",
     });
+  };
+
+  const getLastUpdated = () => {
+    if (!dataUpdatedAt) return "Never";
+    const updated = new Date(dataUpdatedAt);
+    const now = new Date();
+    const diffMs = now.getTime() - updated.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    
+    if (diffMins < 1) return "Just now";
+    if (diffMins < 60) return `${diffMins} min ago`;
+    if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+    return updated.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   };
 
   const generateActivities = (): ActivityItem[] => {
@@ -201,15 +216,18 @@ export function AdminAssistant() {
                     <Clock className="h-4 w-4 text-primary" />
                     Today's Overview
                   </h4>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-6 w-6"
-                    onClick={() => refetch()}
-                    data-testid="button-refresh-stats"
-                  >
-                    <RefreshCw className="h-3 w-3" />
-                  </Button>
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground">{getLastUpdated()}</span>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-6 w-6"
+                      onClick={() => refetch()}
+                      data-testid="button-refresh-stats"
+                    >
+                      <RefreshCw className="h-3 w-3" />
+                    </Button>
+                  </div>
                 </div>
                 {stats && (
                   <div className="grid grid-cols-2 gap-2">
@@ -314,7 +332,7 @@ export function AdminAssistant() {
 
           <div className="p-3 border-t bg-muted/30">
             <p className="text-xs text-muted-foreground text-center">
-              Auto-refreshes every 30 seconds
+              Click refresh to update stats - Auto-syncs daily
             </p>
           </div>
         </Card>
