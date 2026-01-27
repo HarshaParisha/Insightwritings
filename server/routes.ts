@@ -188,7 +188,7 @@ export async function registerRoutes(
   };
 
   app.get("/api/admin/stats", requireAdmin, async (req, res) => {
-    const stats = await storage.getStats();
+    const stats = await storage.getAdminStats();
     res.json(stats);
   });
 

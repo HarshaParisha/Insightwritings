@@ -56,7 +56,26 @@ export interface IStorage {
   updateManuscriptSubmissionStatus(id: string, status: string): Promise<StoredManuscriptSubmission | undefined>;
   deleteManuscriptSubmission(id: string): Promise<boolean>;
 
-  getStats(): Promise<{ articles: number; journals: number; categories: number; drafts: number; submissions: number }>;
+  getStats(): Promise<{ 
+    articles: number; 
+    journals: number; 
+    categories: number; 
+    drafts: number; 
+    submissions: number;
+  }>;
+  
+  getAdminStats(): Promise<{
+    totalArticles: number;
+    totalJournals: number;
+    totalCategories: number;
+    publishedArticles: number;
+    draftArticles: number;
+    totalSubmissions: number;
+    pendingSubmissions: number;
+    underReviewSubmissions: number;
+    acceptedSubmissions: number;
+    rejectedSubmissions: number;
+  }>;
   
   seedData(): Promise<void>;
 }
@@ -264,6 +283,49 @@ export class DatabaseStorage implements IStorage {
       categories: Number(categoryCount?.count || 0),
       drafts: Number(articleStats?.drafts || 0),
       submissions: Number(submissionCount?.count || 0),
+    };
+  }
+
+  async getAdminStats(): Promise<{
+    totalArticles: number;
+    totalJournals: number;
+    totalCategories: number;
+    publishedArticles: number;
+    draftArticles: number;
+    totalSubmissions: number;
+    pendingSubmissions: number;
+    underReviewSubmissions: number;
+    acceptedSubmissions: number;
+    rejectedSubmissions: number;
+  }> {
+    const [articleStats] = await db.select({
+      total: sql<number>`count(*)`,
+      published: sql<number>`count(*) filter (where ${articles.status} = 'published')`,
+      drafts: sql<number>`count(*) filter (where ${articles.status} = 'draft')`,
+    }).from(articles);
+
+    const [journalCount] = await db.select({ count: sql<number>`count(*)` }).from(journals);
+    const [categoryCount] = await db.select({ count: sql<number>`count(*)` }).from(categories);
+    
+    const [submissionStats] = await db.select({
+      total: sql<number>`count(*)`,
+      pending: sql<number>`count(*) filter (where ${manuscriptSubmissions.status} = 'pending')`,
+      underReview: sql<number>`count(*) filter (where ${manuscriptSubmissions.status} = 'under_review')`,
+      accepted: sql<number>`count(*) filter (where ${manuscriptSubmissions.status} = 'accepted')`,
+      rejected: sql<number>`count(*) filter (where ${manuscriptSubmissions.status} = 'rejected')`,
+    }).from(manuscriptSubmissions);
+
+    return {
+      totalArticles: Number(articleStats?.total || 0),
+      totalJournals: Number(journalCount?.count || 0),
+      totalCategories: Number(categoryCount?.count || 0),
+      publishedArticles: Number(articleStats?.published || 0),
+      draftArticles: Number(articleStats?.drafts || 0),
+      totalSubmissions: Number(submissionStats?.total || 0),
+      pendingSubmissions: Number(submissionStats?.pending || 0),
+      underReviewSubmissions: Number(submissionStats?.underReview || 0),
+      acceptedSubmissions: Number(submissionStats?.accepted || 0),
+      rejectedSubmissions: Number(submissionStats?.rejected || 0),
     };
   }
 
