@@ -17,10 +17,16 @@ import type { Article } from "@shared/schema";
 
 export default function AdminDashboard() {
   const { data: stats, isLoading: statsLoading } = useQuery<{
-    articles: number;
-    journals: number;
-    categories: number;
-    drafts: number;
+    totalArticles: number;
+    totalJournals: number;
+    totalCategories: number;
+    publishedArticles: number;
+    draftArticles: number;
+    totalSubmissions: number;
+    pendingSubmissions: number;
+    underReviewSubmissions: number;
+    acceptedSubmissions: number;
+    rejectedSubmissions: number;
   }>({
     queryKey: ["/api/admin/stats"],
   });
@@ -59,7 +65,7 @@ export default function AdminDashboard() {
               {statsLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
-                <div className="text-2xl font-bold">{stats?.articles || 0}</div>
+                <div className="text-2xl font-bold">{stats?.publishedArticles || 0}</div>
               )}
               <p className="text-xs text-muted-foreground mt-1">
                 Published articles
@@ -78,7 +84,7 @@ export default function AdminDashboard() {
               {statsLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
-                <div className="text-2xl font-bold">{stats?.journals || 0}</div>
+                <div className="text-2xl font-bold">{stats?.totalJournals || 0}</div>
               )}
               <p className="text-xs text-muted-foreground mt-1">
                 Research journals
@@ -97,7 +103,7 @@ export default function AdminDashboard() {
               {statsLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
-                <div className="text-2xl font-bold">{stats?.categories || 0}</div>
+                <div className="text-2xl font-bold">{stats?.totalCategories || 0}</div>
               )}
               <p className="text-xs text-muted-foreground mt-1">
                 Research disciplines
@@ -116,7 +122,7 @@ export default function AdminDashboard() {
               {statsLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
-                <div className="text-2xl font-bold">{stats?.drafts || 0}</div>
+                <div className="text-2xl font-bold">{stats?.draftArticles || 0}</div>
               )}
               <p className="text-xs text-muted-foreground mt-1">
                 Pending review
