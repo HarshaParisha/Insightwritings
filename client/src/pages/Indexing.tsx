@@ -3,23 +3,28 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Globe, Shield, Award } from "lucide-react";
 
+import googleScholarLogo from "@assets/google-scholar-logo_1769586697562.png";
+import crossrefLogo from "@assets/Crossref_1769586697561.png";
+import doajLogo from "@assets/DOAJ_1769586697561.png";
+import semanticScholarLogo from "@assets/Semantic_Scholar_1769586697560.png";
+
 const indexingServices = [
-  { name: "Google Scholar", category: "Search Engine" },
-  { name: "Crossref", category: "DOI Registration" },
-  { name: "DOAJ", category: "Open Access Directory" },
-  { name: "Semantic Scholar", category: "AI Research" },
-  { name: "ResearchGate", category: "Academic Network" },
-  { name: "Academia.edu", category: "Academic Network" },
-  { name: "WorldCat", category: "Library Catalog" },
-  { name: "Scilit", category: "Scientific Literature" },
-  { name: "ROAD", category: "Open Access Resources" },
-  { name: "CiteFactor", category: "Citation Index" },
-  { name: "Index Copernicus", category: "International Index" },
-  { name: "ORCID", category: "Researcher ID" },
-  { name: "Publons", category: "Peer Review" },
-  { name: "ScienceGate", category: "Research Discovery" },
-  { name: "OUCI", category: "Citation Index" },
-  { name: "RefSeek", category: "Academic Search" },
+  { name: "Google Scholar", category: "Search Engine", logo: googleScholarLogo },
+  { name: "Crossref", category: "DOI Registration", logo: crossrefLogo },
+  { name: "DOAJ", category: "Open Access Directory", logo: doajLogo },
+  { name: "Semantic Scholar", category: "AI Research", logo: semanticScholarLogo },
+  { name: "ResearchGate", category: "Academic Network", logo: null },
+  { name: "Academia.edu", category: "Academic Network", logo: null },
+  { name: "WorldCat", category: "Library Catalog", logo: null },
+  { name: "Scilit", category: "Scientific Literature", logo: null },
+  { name: "ROAD", category: "Open Access Resources", logo: null },
+  { name: "CiteFactor", category: "Citation Index", logo: null },
+  { name: "Index Copernicus", category: "International Index", logo: null },
+  { name: "ORCID", category: "Researcher ID", logo: null },
+  { name: "Publons", category: "Peer Review", logo: null },
+  { name: "ScienceGate", category: "Research Discovery", logo: null },
+  { name: "OUCI", category: "Citation Index", logo: null },
+  { name: "RefSeek", category: "Academic Search", logo: null },
 ];
 
 const features = [
@@ -84,15 +89,23 @@ export default function Indexing() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
           {indexingServices.map((service) => (
             <Card
               key={service.name}
-              className="p-4 flex flex-col items-center justify-center text-center hover:shadow-md transition-shadow"
+              className="p-6 flex flex-col items-center justify-center text-center hover:shadow-md transition-shadow bg-white dark:bg-card"
               data-testid={`indexing-service-${service.name.toLowerCase().replace(/\s+/g, "-")}`}
             >
-              <div className="w-full h-16 flex items-center justify-center mb-2">
-                <span className="text-lg font-bold text-primary">{service.name}</span>
+              <div className="w-full h-20 flex items-center justify-center mb-3">
+                {service.logo ? (
+                  <img 
+                    src={service.logo} 
+                    alt={`${service.name} logo`}
+                    className="max-h-16 max-w-full object-contain"
+                  />
+                ) : (
+                  <span className="text-lg font-bold text-primary">{service.name}</span>
+                )}
               </div>
               <Badge variant="secondary" className="text-xs">
                 {service.category}
