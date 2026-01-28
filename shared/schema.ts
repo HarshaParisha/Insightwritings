@@ -78,8 +78,13 @@ export type ContactForm = z.infer<typeof contactFormSchema>;
 
 export const manuscriptSubmissions = pgTable("manuscript_submissions", {
   id: varchar("id", { length: 36 }).primaryKey(),
+  salutation: text("salutation").default(""),
   authorName: text("author_name").notNull(),
   email: text("email").notNull(),
+  phone: text("phone").default(""),
+  country: text("country").default(""),
+  postalAddress: text("postal_address"),
+  articleType: text("article_type").default("Research Article"),
   journalId: varchar("journal_id", { length: 36 }).notNull(),
   title: text("title").notNull(),
   abstract: text("abstract").notNull(),
@@ -90,10 +95,15 @@ export const manuscriptSubmissions = pgTable("manuscript_submissions", {
 });
 
 export const manuscriptSubmissionSchema = z.object({
-  authorName: z.string().min(2, "Author name is required"),
+  salutation: z.string().min(1, "Please select a title"),
+  authorName: z.string().min(2, "Full name is required"),
   email: z.string().email("Invalid email address"),
+  phone: z.string().min(5, "Phone number is required"),
+  country: z.string().min(1, "Please select your country"),
+  postalAddress: z.string().optional(),
+  articleType: z.string().min(1, "Please select an article type"),
   journalId: z.string().min(1, "Please select a journal"),
-  title: z.string().min(5, "Title must be at least 5 characters"),
+  title: z.string().min(5, "Manuscript title must be at least 5 characters"),
   abstract: z.string().min(50, "Abstract must be at least 50 characters"),
   pdfUrl: z.string().optional(),
   googleDriveLink: z.string().optional(),

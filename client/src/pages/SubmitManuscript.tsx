@@ -36,6 +36,32 @@ import {
 import { manuscriptSubmissionSchema, type ManuscriptSubmission, type Journal } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 
+const salutations = ["Mr.", "Mrs.", "Ms.", "Dr.", "Prof."];
+
+const articleTypes = [
+  "Research Article",
+  "Review Article",
+  "Case Report",
+  "Short Communication",
+  "Editorial",
+  "Letter to Editor",
+  "Mini Review Article",
+  "Commentary",
+  "Conference Proceeding",
+  "Meeting Report",
+];
+
+const countries = [
+  "United States", "United Kingdom", "Canada", "Australia", "Germany", "France",
+  "India", "China", "Japan", "Brazil", "Mexico", "Spain", "Italy", "Netherlands",
+  "Sweden", "Switzerland", "South Korea", "Singapore", "New Zealand", "Ireland",
+  "Belgium", "Austria", "Norway", "Denmark", "Finland", "Portugal", "Poland",
+  "South Africa", "Nigeria", "Kenya", "Egypt", "Israel", "United Arab Emirates",
+  "Saudi Arabia", "Turkey", "Russia", "Ukraine", "Pakistan", "Bangladesh",
+  "Indonesia", "Malaysia", "Thailand", "Vietnam", "Philippines", "Argentina",
+  "Chile", "Colombia", "Peru", "Other",
+];
+
 export default function SubmitManuscript() {
   const { toast } = useToast();
 
@@ -46,8 +72,13 @@ export default function SubmitManuscript() {
   const form = useForm<ManuscriptSubmission>({
     resolver: zodResolver(manuscriptSubmissionSchema),
     defaultValues: {
+      salutation: "",
       authorName: "",
       email: "",
+      phone: "",
+      country: "",
+      postalAddress: "",
+      articleType: "",
       journalId: "",
       title: "",
       abstract: "",
@@ -106,7 +137,7 @@ export default function SubmitManuscript() {
             </h1>
             <p className="text-lg text-muted-foreground">
               Share your research with the global academic community. 
-              No publication fees, ever.
+              No submission charges apply.
             </p>
           </div>
         </div>
@@ -149,16 +180,16 @@ export default function SubmitManuscript() {
 
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <div className="lg:col-span-2">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <FileText className="h-5 w-5" />
-                    Manuscript Details
+                    Manuscript Submission Form
                   </CardTitle>
                   <CardDescription>
-                    Please fill out all required fields to submit your manuscript for review.
+                    Fields marked with * are required
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -179,34 +210,138 @@ export default function SubmitManuscript() {
                   )}
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                      <div className="grid sm:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                         <FormField
                           control={form.control}
-                          name="authorName"
+                          name="salutation"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Author Name *</FormLabel>
-                              <FormControl>
-                                <Input placeholder="Dr. John Smith" {...field} data-testid="input-author-name" />
-                              </FormControl>
+                              <FormLabel>Title *</FormLabel>
+                              <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl>
+                                  <SelectTrigger data-testid="select-salutation">
+                                    <SelectValue placeholder="Select" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {salutations.map((s) => (
+                                    <SelectItem key={s} value={s}>{s}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
                               <FormMessage />
                             </FormItem>
                           )}
                         />
                         <FormField
                           control={form.control}
-                          name="email"
+                          name="authorName"
                           render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Email Address *</FormLabel>
+                            <FormItem className="col-span-1 sm:col-span-3">
+                              <FormLabel>Full Name *</FormLabel>
                               <FormControl>
-                                <Input type="email" placeholder="john.smith@university.edu" {...field} data-testid="input-email" />
+                                <Input placeholder="John Smith" {...field} data-testid="input-author-name" />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
                           )}
                         />
                       </div>
+
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <FormField
+                          control={form.control}
+                          name="email"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Email *</FormLabel>
+                              <FormControl>
+                                <Input type="email" placeholder="email@university.edu" {...field} data-testid="input-email" />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="phone"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Phone *</FormLabel>
+                              <FormControl>
+                                <Input type="tel" placeholder="+1 234 567 8900" {...field} data-testid="input-phone" />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <FormField
+                          control={form.control}
+                          name="country"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Country *</FormLabel>
+                              <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl>
+                                  <SelectTrigger data-testid="select-country">
+                                    <SelectValue placeholder="Select your country" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {countries.map((c) => (
+                                    <SelectItem key={c} value={c}>{c}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="articleType"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Article Type *</FormLabel>
+                              <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl>
+                                  <SelectTrigger data-testid="select-article-type">
+                                    <SelectValue placeholder="Select article type" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {articleTypes.map((type) => (
+                                    <SelectItem key={type} value={type}>{type}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <FormField
+                        control={form.control}
+                        name="postalAddress"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Postal Address</FormLabel>
+                            <FormControl>
+                              <Textarea
+                                placeholder="Institution, Street, City, State, Postal Code"
+                                className="resize-none min-h-[80px]"
+                                {...field}
+                                data-testid="input-postal-address"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
 
                       <FormField
                         control={form.control}
@@ -256,7 +391,7 @@ export default function SubmitManuscript() {
                             <FormControl>
                               <Textarea
                                 placeholder="Provide a comprehensive abstract of your research (minimum 50 characters)"
-                                className="min-h-[200px] resize-none"
+                                className="min-h-[180px] resize-none"
                                 {...field}
                                 data-testid="input-abstract"
                               />
@@ -272,7 +407,7 @@ export default function SubmitManuscript() {
                       <div className="space-y-4 pt-4 border-t">
                         <h3 className="font-medium flex items-center gap-2">
                           <Upload className="h-4 w-4" />
-                          Manuscript File
+                          Manuscript File *
                         </h3>
                         <p className="text-sm text-muted-foreground">
                           Provide your manuscript using one of the options below (PDF format preferred)
@@ -322,16 +457,21 @@ export default function SubmitManuscript() {
                         />
                       </div>
 
-                      <Button type="submit" size="lg" className="w-full" disabled={mutation.isPending} data-testid="button-submit">
-                        {mutation.isPending ? (
-                          <>Submitting...</>
-                        ) : (
-                          <>
-                            <Send className="h-4 w-4 mr-2" />
-                            Submit Manuscript
-                          </>
-                        )}
-                      </Button>
+                      <div className="pt-4 border-t">
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Note: There are no submission charges. However, an article processing charge may be levied on each accepted manuscript.
+                        </p>
+                        <Button type="submit" size="lg" className="w-full" disabled={mutation.isPending} data-testid="button-submit">
+                          {mutation.isPending ? (
+                            <>Submitting...</>
+                          ) : (
+                            <>
+                              <Send className="h-4 w-4 mr-2" />
+                              Submit Manuscript
+                            </>
+                          )}
+                        </Button>
+                      </div>
                     </form>
                   </Form>
                 </CardContent>
@@ -345,9 +485,9 @@ export default function SubmitManuscript() {
                     <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" />
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-1">No Fees</h3>
+                    <h3 className="font-semibold mb-1">No Submission Fees</h3>
                     <p className="text-sm text-muted-foreground">
-                      Submission and publication are completely free
+                      Submission is completely free of charge
                     </p>
                   </div>
                 </div>
@@ -385,23 +525,23 @@ export default function SubmitManuscript() {
                 <h3 className="font-semibold mb-3">Submission Guidelines</h3>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
+                    <span className="text-primary mt-1">*</span>
                     Original, unpublished work only
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
+                    <span className="text-primary mt-1">*</span>
                     PDF format preferred (max 20MB)
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
+                    <span className="text-primary mt-1">*</span>
                     Include all author affiliations
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
+                    <span className="text-primary mt-1">*</span>
                     Proper citations and references
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
+                    <span className="text-primary mt-1">*</span>
                     Clear, concise abstract
                   </li>
                 </ul>

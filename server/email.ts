@@ -25,6 +25,10 @@ export async function sendManuscriptNotification(
 
   const journalName = journal?.name || "Unknown Journal";
   
+  const authorDisplay = submission.salutation 
+    ? `${submission.salutation} ${submission.authorName}` 
+    : submission.authorName;
+
   const emailPayload: BrevoEmailPayload = {
     sender: {
       name: SENDER_NAME,
@@ -44,40 +48,66 @@ export async function sendManuscriptNotification(
         
         <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
           <tr style="background-color: #f3f4f6;">
-            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Title</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold; width: 140px;">Manuscript Title</td>
             <td style="padding: 12px; border: 1px solid #e5e7eb;">${submission.title}</td>
           </tr>
           <tr>
-            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Author</td>
-            <td style="padding: 12px; border: 1px solid #e5e7eb;">${submission.authorName}</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Article Type</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;">${submission.articleType || "Not specified"}</td>
           </tr>
           <tr style="background-color: #f3f4f6;">
-            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Email</td>
-            <td style="padding: 12px; border: 1px solid #e5e7eb;"><a href="mailto:${submission.email}">${submission.email}</a></td>
-          </tr>
-          <tr>
             <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Journal</td>
             <td style="padding: 12px; border: 1px solid #e5e7eb;">${journalName}</td>
           </tr>
+        </table>
+
+        <h3 style="color: #374151; margin-top: 24px;">Author Information</h3>
+        <table style="width: 100%; border-collapse: collapse; margin: 12px 0;">
+          <tr style="background-color: #f3f4f6;">
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold; width: 140px;">Author Name</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;">${authorDisplay}</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Email</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;"><a href="mailto:${submission.email}">${submission.email}</a></td>
+          </tr>
+          <tr style="background-color: #f3f4f6;">
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Phone</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;">${submission.phone || "Not provided"}</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Country</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;">${submission.country || "Not provided"}</td>
+          </tr>
+          ${submission.postalAddress ? `
+          <tr style="background-color: #f3f4f6;">
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Postal Address</td>
+            <td style="padding: 12px; border: 1px solid #e5e7eb;">${submission.postalAddress}</td>
+          </tr>
+          ` : ""}
           <tr style="background-color: #f3f4f6;">
             <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Submitted</td>
             <td style="padding: 12px; border: 1px solid #e5e7eb;">${new Date(submission.submittedAt).toLocaleString()}</td>
           </tr>
+        </table>
+
+        <h3 style="color: #374151; margin-top: 24px;">Manuscript Files</h3>
+        <table style="width: 100%; border-collapse: collapse; margin: 12px 0;">
           ${submission.pdfUrl ? `
-          <tr>
-            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">PDF URL</td>
+          <tr style="background-color: #f3f4f6;">
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold; width: 140px;">PDF URL</td>
             <td style="padding: 12px; border: 1px solid #e5e7eb;"><a href="${submission.pdfUrl}">${submission.pdfUrl}</a></td>
           </tr>
           ` : ""}
           ${submission.googleDriveLink ? `
-          <tr style="background-color: #f3f4f6;">
-            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold;">Google Drive</td>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #e5e7eb; font-weight: bold; width: 140px;">Google Drive</td>
             <td style="padding: 12px; border: 1px solid #e5e7eb;"><a href="${submission.googleDriveLink}">${submission.googleDriveLink}</a></td>
           </tr>
           ` : ""}
         </table>
         
-        <h3 style="color: #374151;">Abstract</h3>
+        <h3 style="color: #374151; margin-top: 24px;">Abstract</h3>
         <p style="background-color: #f9fafb; padding: 16px; border-radius: 8px; line-height: 1.6;">
           ${submission.abstract}
         </p>
