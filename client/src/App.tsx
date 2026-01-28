@@ -13,6 +13,7 @@ import Categories from "@/pages/Categories";
 import CategoryDetail from "@/pages/CategoryDetail";
 import ArticlePage from "@/pages/Article";
 import Contact from "@/pages/Contact";
+import Indexing from "@/pages/Indexing";
 import SubmitManuscript from "@/pages/SubmitManuscript";
 import AdminLogin from "@/pages/admin/AdminLogin";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
@@ -36,6 +37,7 @@ function Router() {
       <Route path="/categories/:slug" component={CategoryDetail} />
       <Route path="/articles/:id" component={ArticlePage} />
       <Route path="/contact" component={Contact} />
+      <Route path="/indexing" component={Indexing} />
       <Route path="/submit" component={SubmitManuscript} />
       
       <Route path="/admin" component={AdminLogin} />

@@ -9,6 +9,7 @@ const navLinks = [
   { href: "/journals", label: "Journals" },
   { href: "/categories", label: "Categories" },
   { href: "/about", label: "About Us" },
+  { href: "/indexing", label: "Indexing" },
   { href: "/contact", label: "Contact" },
 ];
 
