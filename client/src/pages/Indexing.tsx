@@ -7,24 +7,35 @@ import googleScholarLogo from "@assets/google-scholar-logo_1769586697562.png";
 import crossrefLogo from "@assets/Crossref_1769586697561.png";
 import doajLogo from "@assets/DOAJ_1769586697561.png";
 import semanticScholarLogo from "@assets/Semantic_Scholar_1769586697560.png";
+import researchGateLogo from "@assets/ResearchGate_1769587212145.png";
+import academiaLogo from "@assets/Academia_edu_1769587212144.png";
+import scilitLogo from "@assets/Scilit_1769587212144.png";
+import roadLogo from "@assets/ROAD_1769587212143.png";
+import citeFactorLogo from "@assets/CiteFactor_1769587212143.jpg";
+import indexCopernicusLogo from "@assets/Index_Copernicus_1769587212142.png";
+import orcidLogo from "@assets/ORCID_1769587212142.png";
+import publonsLogo from "@assets/Publons_1769587212141.png";
+import scienceGateLogo from "@assets/ScienceGate_1769587212141.png";
+import ouciLogo from "@assets/OUCI_1769587212140.png";
+import refSeekLogo from "@assets/RefSeek_1769587212139.png";
 
 const indexingServices = [
   { name: "Google Scholar", category: "Search Engine", logo: googleScholarLogo },
   { name: "Crossref", category: "DOI Registration", logo: crossrefLogo },
   { name: "DOAJ", category: "Open Access Directory", logo: doajLogo },
   { name: "Semantic Scholar", category: "AI Research", logo: semanticScholarLogo },
-  { name: "ResearchGate", category: "Academic Network", logo: null },
-  { name: "Academia.edu", category: "Academic Network", logo: null },
+  { name: "ResearchGate", category: "Academic Network", logo: researchGateLogo },
+  { name: "Academia.edu", category: "Academic Network", logo: academiaLogo },
   { name: "WorldCat", category: "Library Catalog", logo: null },
-  { name: "Scilit", category: "Scientific Literature", logo: null },
-  { name: "ROAD", category: "Open Access Resources", logo: null },
-  { name: "CiteFactor", category: "Citation Index", logo: null },
-  { name: "Index Copernicus", category: "International Index", logo: null },
-  { name: "ORCID", category: "Researcher ID", logo: null },
-  { name: "Publons", category: "Peer Review", logo: null },
-  { name: "ScienceGate", category: "Research Discovery", logo: null },
-  { name: "OUCI", category: "Citation Index", logo: null },
-  { name: "RefSeek", category: "Academic Search", logo: null },
+  { name: "Scilit", category: "Scientific Literature", logo: scilitLogo },
+  { name: "ROAD", category: "Open Access Resources", logo: roadLogo },
+  { name: "CiteFactor", category: "Citation Index", logo: citeFactorLogo },
+  { name: "Index Copernicus", category: "International Index", logo: indexCopernicusLogo },
+  { name: "ORCID", category: "Researcher ID", logo: orcidLogo },
+  { name: "Publons", category: "Peer Review", logo: publonsLogo },
+  { name: "ScienceGate", category: "Research Discovery", logo: scienceGateLogo },
+  { name: "OUCI", category: "Citation Index", logo: ouciLogo },
+  { name: "RefSeek", category: "Academic Search", logo: refSeekLogo },
 ];
 
 const features = [
