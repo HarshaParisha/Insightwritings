@@ -46,10 +46,46 @@ export default function ArticlePage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  // Format citation in APA 7th edition style
+  const formatAPACitation = () => {
+    if (!article) return "";
+    
+    const year = article.publishedAt ? new Date(article.publishedAt).getFullYear() : "n.d.";
+    const journalName = journal?.name || "InsightWritings";
+    
+    // Build volume/issue/pages part
+    let volumeIssuePart = "";
+    if (article.volume) {
+      volumeIssuePart = article.volume;
+      if (article.issue) {
+        volumeIssuePart += `(${article.issue})`;
+      }
+      if (article.pages) {
+        volumeIssuePart += `, ${article.pages}`;
+      }
+    } else if (article.pages) {
+      volumeIssuePart = article.pages;
+    }
+    
+    // Build DOI part as URL
+    const doiPart = article.doi ? `https://doi.org/${article.doi}` : "";
+    
+    // APA format: Author. (Year). Title. Journal, Volume(Issue), Pages. DOI
+    let citation = `${article.authors}. (${year}). ${article.title}. ${journalName}`;
+    if (volumeIssuePart) {
+      citation += `, ${volumeIssuePart}`;
+    }
+    citation += ".";
+    if (doiPart) {
+      citation += ` ${doiPart}`;
+    }
+    
+    return citation;
+  };
+
   const handleCopyCitation = () => {
     if (!article) return;
-    const citation = `${article.authors} (${article.publishedAt ? new Date(article.publishedAt).getFullYear() : "n.d."}). ${article.title}. ${journal?.name || "InsightWritings"}.${article.doi ? ` DOI: ${article.doi}` : ""}`;
-    navigator.clipboard.writeText(citation);
+    navigator.clipboard.writeText(formatAPACitation());
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -215,14 +251,20 @@ export default function ArticlePage() {
 
             <section>
               <h2 className="text-xl font-semibold mb-4">Cite This Article</h2>
+              <p className="text-xs text-muted-foreground mb-2">APA 7th Edition Format</p>
               <Card className="p-4 bg-muted/30">
                 <div className="flex items-start justify-between gap-4">
-                  <p className="text-sm text-muted-foreground font-mono leading-relaxed">
-                    {article.authors} ({article.publishedAt ? new Date(article.publishedAt).getFullYear() : "n.d."}). 
-                    <em>{article.title}</em>. {journal?.name || "InsightWritings"}.
-                    {article.doi && ` DOI: ${article.doi}`}
+                  <p className="text-sm text-muted-foreground leading-relaxed" data-testid="citation-text">
+                    {article.authors}. ({article.publishedAt ? new Date(article.publishedAt).getFullYear() : "n.d."}). {article.title}. <em>{journal?.name || "InsightWritings"}</em>
+                    {article.volume && (
+                      <>, <em>{article.volume}</em>{article.issue && `(${article.issue})`}</>
+                    )}
+                    {article.pages && <>, {article.pages}</>}.
+                    {article.doi && (
+                      <> <a href={`https://doi.org/${article.doi}`} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-all">https://doi.org/{article.doi}</a></>
+                    )}
                   </p>
-                  <Button variant="ghost" size="icon" onClick={handleCopyCitation} data-testid="button-copy-citation">
+                  <Button variant="ghost" size="icon" onClick={handleCopyCitation} className="shrink-0" data-testid="button-copy-citation">
                     {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   </Button>
                 </div>
