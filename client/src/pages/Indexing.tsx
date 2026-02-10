@@ -64,13 +64,14 @@ const features = [
 export default function Indexing() {
   return (
     <PublicLayout>
-      <div className="bg-gradient-to-b from-primary/5 to-background">
-        <div className="container mx-auto px-4 py-12 md:py-16">
+      <div className="relative hero-pattern">
+        <div className="absolute inset-0 dot-pattern" />
+        <div className="container mx-auto px-4 py-12 md:py-16 relative">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-6">
+            <h1 className="text-3xl md:text-5xl font-bold mb-6 animate-fade-in-up italic">
               Indexing & Abstracting
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <p className="text-lg text-muted-foreground leading-relaxed animate-fade-in-up delay-1">
               InsightWritings is an Open Access Scientific Publishing forum. It is being organized by 
               like-minded researchers, scholars and academia working with prestigious institutions and 
               research organizations across the world. Our journals are indexed in the following indexing 

@@ -125,17 +125,18 @@ export default function SubmitManuscript() {
 
   return (
     <PublicLayout>
-      <section className="bg-gradient-to-b from-primary/5 to-background py-16">
-        <div className="container mx-auto px-4">
+      <section className="relative hero-pattern py-16">
+        <div className="absolute inset-0 dot-pattern" />
+        <div className="container mx-auto px-4 relative">
           <div className="max-w-3xl mx-auto text-center">
-            <Badge variant="secondary" className="mb-4">
+            <Badge variant="secondary" className="mb-4 animate-fade-in-up">
               <Send className="h-3.5 w-3.5 mr-1.5" />
               Submit Your Research
             </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in-up delay-1 italic">
               Submit a Manuscript
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-muted-foreground animate-fade-in-up delay-2">
               Share your research with the global academic community. 
               No submission charges apply.
             </p>

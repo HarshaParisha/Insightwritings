@@ -33,26 +33,26 @@ export default function Home() {
 
   return (
     <PublicLayout>
-      <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 via-background to-background">
-        <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-        <div className="container mx-auto px-4 py-20 md:py-32">
+      <section className="relative overflow-hidden hero-pattern">
+        <div className="absolute inset-0 dot-pattern" />
+        <div className="container mx-auto px-4 py-24 md:py-36 relative">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <Badge variant="secondary" className="px-4 py-1.5">
+            <Badge variant="secondary" className="px-4 py-1.5 animate-fade-in-up">
               <Globe className="h-3.5 w-3.5 mr-1.5" />
               100% Free Open Access
             </Badge>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] animate-fade-in-up delay-1">
               Advancing Knowledge Through{" "}
-              <span className="text-primary">Open Research</span>
+              <span className="text-primary italic">Open Research</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-2">
               Submit your research and contribute to the global academic community. 
               No barriers, no fees — just pure knowledge sharing.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4 animate-fade-in-up delay-3">
               <Link href="/submit">
                 <Button size="lg" className="w-full sm:w-auto" data-testid="button-hero-submit">
                   <Send className="h-4 w-4 mr-2" />
@@ -102,7 +102,7 @@ export default function Home() {
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Publish With Us?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Publish With Us</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Join thousands of researchers who trust our platform for accessible, ethical publishing
             </p>
@@ -158,7 +158,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-12">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-2">Featured Journals</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-2 italic">Featured Journals</h2>
               <p className="text-muted-foreground">
                 Explore our diverse collection of academic journals
               </p>
@@ -220,7 +220,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-12">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-2">Latest Publications</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-2 italic">Latest Publications</h2>
               <p className="text-muted-foreground">
                 Recently published research articles
               </p>
@@ -282,10 +282,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Share Your Research?</h2>
-          <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-8">
+      <section className="relative py-20 md:py-28 bg-primary text-primary-foreground overflow-hidden">
+        <div className="absolute inset-0 dot-pattern opacity-10" />
+        <div className="container mx-auto px-4 text-center relative">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 italic">Ready to Share Your Research?</h2>
+          <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-8 text-lg">
             Join our growing community of researchers and make your work accessible to the world.
             No fees, no barriers — just pure knowledge sharing.
           </p>

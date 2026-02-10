@@ -94,8 +94,9 @@ export default function JournalDetail() {
 
   return (
     <PublicLayout>
-      <section className="bg-gradient-to-b from-primary/5 to-background py-12 md:py-16">
-        <div className="container mx-auto px-4">
+      <section className="relative hero-pattern py-12 md:py-16">
+        <div className="absolute inset-0 dot-pattern" />
+        <div className="container mx-auto px-4 relative">
           <Link href="/journals" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-6">
             <ArrowLeft className="h-4 w-4 mr-1" />
             Back to Journals
@@ -105,7 +106,7 @@ export default function JournalDetail() {
               <BookOpen className="h-10 w-10 text-primary" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-2">{journal.name}</h1>
+              <h1 className="text-3xl md:text-5xl font-bold mb-2 italic">{journal.name}</h1>
               <p className="text-lg text-muted-foreground max-w-2xl">
                 {journal.description || "Explore cutting-edge research and publications in this journal."}
               </p>
