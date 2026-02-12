@@ -1,6 +1,23 @@
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
+import { mockFetch } from "./mockApi";
 
-async function throwIfResNotOk(res: Response) {
+// =============================================================================
+// PROTOTYPE MODE - Using Mock API
+// =============================================================================
+// This version uses mock data for client-side demonstration.
+// All API calls are intercepted and handled by the mock API layer.
+// To switch to real API, replace mockFetch with fetch and update accordingly.
+// =============================================================================
+
+interface MockResponse {
+  ok: boolean;
+  status: number;
+  json: () => Promise<any>;
+  text: () => Promise<string>;
+  statusText: string;
+}
+
+async function throwIfResNotOk(res: MockResponse) {
   if (!res.ok) {
     const text = (await res.text()) || res.statusText;
     throw new Error(`${res.status}: ${text}`);
@@ -11,8 +28,8 @@ export async function apiRequest(
   method: string,
   url: string,
   data?: unknown | undefined,
-): Promise<Response> {
-  const res = await fetch(url, {
+): Promise<MockResponse> {
+  const res = await mockFetch(url, {
     method,
     headers: data ? { "Content-Type": "application/json" } : {},
     body: data ? JSON.stringify(data) : undefined,
@@ -29,7 +46,7 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
+    const res = await mockFetch(queryKey.join("/") as string, {
       credentials: "include",
     });
 
